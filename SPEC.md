@@ -1,6 +1,6 @@
 # SPEC: stroke-recovery-companion
 
-Status: **IDLE** (no deploy config, scheduled task, or Uptime Kuma monitor in the repo proves a live host). README says Cloudflare Pages, but that is **not proven live**.
+Status: **UNKNOWN**. No deploy config, scheduled task, or Uptime Kuma monitor in the repo proves a live host. README says Cloudflare Pages, but that is not proven, so live status is unknown.
 
 ## What it does
 A local-first, privacy-first PWA for stroke recovery support: short daily sessions across orientation, memory, attention, problem-solving, language, visual scanning, routines, mood/fatigue, and caregiver support. It is an adjunct to clinician-directed rehabilitation, never a replacement.
@@ -23,7 +23,10 @@ Only data the user enters or selects in the browser; no external data sources, n
 - No PHI by design: [`PRIVACY.md`](PRIVACY.md), [`scripts/check-phi.mjs`](scripts/check-phi.mjs)
 
 ## What it produces
-- On-device records in IndexedDB/localStorage: outcomes and personalization data only: [`src/lib/outcomeStorage.ts`](src/lib/outcomeStorage.ts), [`src/lib/personalizationStorage.ts`](src/lib/personalizationStorage.ts)
+- On-device records in IndexedDB/localStorage, kept in the browser only: [`src/lib/storage.ts`](src/lib/storage.ts)
+  - Baseline results: [`src/lib/baselineScoring.ts`](src/lib/baselineScoring.ts)
+  - Practice session history: [`src/lib/functionalPractice.ts`](src/lib/functionalPractice.ts), [`src/modules/Session.tsx`](src/modules/Session.tsx)
+  - Outcomes and personalization: [`src/lib/outcomeStorage.ts`](src/lib/outcomeStorage.ts), [`src/lib/personalizationStorage.ts`](src/lib/personalizationStorage.ts)
 - A static PWA build from `npm run build` ([`package.json`](package.json)).
 - CI artifacts on failure (Playwright report) via [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
