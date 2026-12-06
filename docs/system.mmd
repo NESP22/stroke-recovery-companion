@@ -1,0 +1,10 @@
+%% stroke-recovery-companion: trigger -> input -> output -> who uses it. System names only, no personal data.
+flowchart LR
+  U["User opens web app / installed PWA"] --> APP["React + TypeScript + Vite PWA<br/>src/App.tsx"]
+  G["GitHub push / pull request"] --> CI[".github/workflows/ci.yml<br/>lint, typecheck, unit tests, PHI scan, build, audit, e2e"]
+  APP -->|"local browser storage<br/>IndexedDB / localStorage"| DB[("On-device user data<br/>baseline, practice, outcomes")]
+  DB --> APP
+  APP --> SCREENS["PWA screens<br/>orientation, memory, attention, etc."]
+  SCREENS --> USER["Stroke survivor / caregiver"]
+  CI --> STATUS["GitHub Actions status<br/>green on main"]
+  STATUS --> MAINT["Repo maintainer"]
