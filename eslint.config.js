@@ -22,6 +22,14 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
+    // The CI doc checker is a Node script, not app code.
+    files: ['.github/**/*.mjs'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      globals: { process: 'readonly', console: 'readonly' },
+    },
+  },
+  {
     files: ['**/*.{ts,tsx}'],
     languageOptions: {
       ecmaVersion: 2022,
